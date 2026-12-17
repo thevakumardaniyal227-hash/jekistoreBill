@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JEKI All-in-One Billing System portfolio demo">
+  <title>JEKI Billing | All-in-One POS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">J</span><span>JEKI<span class="brand-light">BILLING</span></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav-link active" data-view="dashboard"><span>▦</span> Dashboard</button>
+    <button class="nav-link" data-view="billing"><span>▤</span> New Bill</button>
+    <button class="nav-link" data-view="products"><span>◫</span> Products</button>
+    <button class="nav-link" data-view="customers"><span>♙</span> Customers</button>
+    <button class="nav-link" data-view="history"><span>◷</span> Sales History</button>
+    <button class="nav-link" data-view="reports"><span>▥</span> Reports</button>
+    <div class="sidebar-bottom"><div class="demo-pill"><i></i> Portfolio Demo</div><small>JEKI Billing v1.0</small></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+      <div><div class="eyebrow" id="pageEyebrow">OVERVIEW</div><h1 id="pageTitle">Dashboard</h1></div>
+      <div class="top-actions"><span class="today" id="today"></span><button class="icon-btn" id="themeBtn" title="Toggle theme">◐</button><div class="avatar">JD</div></div>
+    </header>
+
+    <section class="view active" id="dashboardView">
+      <div class="welcome-row"><div><h2>Good day! <span>Welcome back.</span></h2><p>Here is what's happening in your business today.</p></div><button class="primary-btn" data-go="billing">＋ Create New Bill</button></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Total Sales</span><b class="stat-icon green">↗</b></div><strong id="statSales">LKR 0.00</strong><small>All recorded sales</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Invoices</span><b class="stat-icon blue">▤</b></div><strong id="statInvoices">0</strong><small>Completed transactions</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Products</span><b class="stat-icon purple">◫</b></div><strong id="statProducts">0</strong><small>Available in catalogue</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Customers</span><b class="stat-icon orange">♙</b></div><strong id="statCustomers">0</strong><small>Saved customer profiles</small></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel"><div class="panel-heading"><div><h3>Recent Transactions</h3><p>Your latest completed invoices</p></div><button class="text-btn" data-go="history">View all →</button></div><div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead><tbody id="recentRows"></tbody></table></div></article>
+        <article class="panel quick-panel"><div class="panel-heading"><div><h3>Quick Actions</h3><p>Common tasks</p></div></div><button class="quick-action" data-go="billing"><span class="quick-icon">＋</span><span><b>Create a bill</b><small>Start a new sale</small></span><strong>→</strong></button><button class="quick-action" data-go="products"><span class="quick-icon">◫</span><span><b>Manage products</b><small>Add or update items</small></span><strong>→</strong></button><button class="quick-action" data-go="customers"><span class="quick-icon">♙</span><span><b>Customers</b><small>View customer list</small></span><strong>→</strong></button></article>
+      </div>
+      <p class="notice">Demo version: sales and settings are saved in this browser only. This is not a connected accounting or payment service.</p>
+    </section>
+
+    <section class="view" id="billingView">
+      <div class="section-intro"><div><h2>Create Invoice</h2><p>Add items, select a customer and complete the sale.</p></div><span class="invoice-chip" id="invoiceNumber">INV-0001</span></div>
+      <div class="billing-layout">
+        <div class="panel item-panel"><div class="panel-heading"><div><h3>Choose Products</h3><p>Select products to add to this invoice</p></div></div><div class="filter-row"><input id="productSearch" placeholder="Search products..." aria-label="Search products"><select id="categoryFilter"><option value="All">All categories</option><option>Grocery</option><option>Electronics</option><option>Fashion</option><option>Stationery</option><option>Other</option></select></div><div class="product-grid" id="billingProducts"></div></div>
+        <div class="panel cart-panel"><div class="panel-heading"><div><h3>Current Bill</h3><p id="cartCount">0 items</p></div><button class="text-btn danger-text" id="clearCart">Clear</button></div>
+          <label class="field-label" for="billCustomer">Customer</label><select id="billCustomer"></select>
+          <div class="cart-items" id="cartItems"><div class="empty-state">Your bill is empty.<br>Choose a product to begin.</div></div>
+          <div class="bill-fields"><label>Discount (LKR)<input type="number" id="discount" min="0" value="0"></label><label>Tax (%)<input type="number" id="tax" min="0" max="100" value="0"></label></div>
+          <div class="totals"><div><span>Subtotal</span><b id="subtotal">LKR 0.00</b></div><div><span>Discount</span><b id="discountTotal">LKR 0.00</b></div><div><span>Tax</span><b id="taxTotal">LKR 0.00</b></div><div class="grand"><span>Total</span><b id="grandTotal">LKR 0.00</b></div></div>
+          <label class="field-label" for="paymentMethod">Payment method</label><select id="paymentMethod"><option>Cash</option><option>Card</option><option>Bank Transfer</option><option>Other</option></select>
+          <button class="primary-btn full-btn" id="completeSale">Complete Sale & Print Receipt</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="productsView">
+      <div class="section-intro"><div><h2>Product Catalogue</h2><p>Manage products available for billing.</p></div><button class="primary-btn" id="addProductBtn">＋ Add Product</button></div>
+      <div class="panel"><div class="filter-row"><input id="manageSearch" placeholder="Search products..."><select id="manageCategory"><option value="All">All categories</option><option>Grocery</option><option>Electronics</option><option>Fashion</option><option>Stationery</option><option>Other</option></select></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Action</th></tr></thead><tbody id="productRows"></tbody></table></div></div>
+    </section>
+
+    <section class="view" id="customersView">
+      <div class="section-intro"><div><h2>Customers</h2><p>Keep customer contact details in one place.</p></div><button class="primary-btn" id="addCustomerBtn">＋ Add Customer</button></div>
+      <div class="panel"><div class="filter-row"><input id="customerSearch" placeholder="Search customers..."></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Action</th></tr></thead><tbody id="customerRows"></tbody></table></div></div>
+    </section>
+
+    <section class="view" id="historyView">
+      <div class="section-intro"><div><h2>Sales History</h2><p>Review completed invoices.</p></div><button class="secondary-btn" id="exportCsv">↓ Export CSV</button></div>
+      <div class="panel"><div class="filter-row"><input id="historySearch" placeholder="Search invoice or customer..."></div><div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th>Payment</th><th>Total</th><th>Action</th></tr></thead><tbody id="historyRows"></tbody></table></div></div>
+    </section>
+
+    <section class="view" id="reportsView">
+      <div class="section-intro"><div><h2>Sales Reports</h2><p>A quick summary of recorded transactions.</p></div><button class="secondary-btn" id="reportPrint">Print Report</button></div>
+      <div class="stats-grid report-stats"><article class="stat-card"><span>Total Revenue</span><strong id="reportRevenue">LKR 0.00</strong></article><article class="stat-card"><span>Total Invoices</span><strong id="reportInvoices">0</strong></article><article class="stat-card"><span>Average Sale</span><strong id="reportAverage">LKR 0.00</strong></article><article class="stat-card"><span>Items Sold</span><strong id="reportItems">0</strong></article></div>
+      <div class="panel"><div class="panel-heading"><div><h3>Payment Summary</h3><p>Sales grouped by payment method</p></div></div><div id="paymentSummary" class="payment-summary"></div></div>
+    </section>
+    <footer>© 2026 JEKI Billing System <span>Built for portfolio demonstration</span></footer>
+  </main>
+
+  <dialog id="productDialog"><form method="dialog" id="productForm"><div class="dialog-head"><h3 id="productDialogTitle">Add Product</h3><button class="close-btn" value="cancel" aria-label="Close">×</button></div><input type="hidden" id="editProductId"><label>Product name<input id="pName" required maxlength="60"></label><div class="form-two"><label>Category<select id="pCategory"><option>Grocery</option><option>Electronics</option><option>Fashion</option><option>Stationery</option><option>Other</option></select></label><label>Price (LKR)<input id="pPrice" type="number" min="0.01" step="0.01" required></label></div><label>Stock quantity<input id="pStock" type="number" min="0" step="1" required></label><div class="dialog-actions"><button class="secondary-btn" value="cancel">Cancel</button><button class="primary-btn" id="saveProduct" value="default">Save Product</button></div></form></dialog>
+  <dialog id="customerDialog"><form method="dialog" id="customerForm"><div class="dialog-head"><h3>Add Customer</h3><button class="close-btn" value="cancel" aria-label="Close">×</button></div><label>Full name<input id="cName" required maxlength="60"></label><label>Phone number<input id="cPhone" required maxlength="20"></label><label>Email (optional)<input id="cEmail" type="email" maxlength="80"></label><div class="dialog-actions"><button class="secondary-btn" value="cancel">Cancel</button><button class="primary-btn" id="saveCustomer" value="default">Save Customer</button></div></form></dialog>
+  <dialog id="receiptDialog"><div id="receiptContent"></div><div class="dialog-actions no-print"><button class="secondary-btn" id="closeReceipt">Close</button><button class="primary-btn" id="printReceipt">Print Receipt</button></div></dialog>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
