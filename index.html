@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="JEKI All-in-One Billing System portfolio demo">
   <title>JEKI Billing | All-in-One POS</title>
-  <link rel="stylesheet" href="css/style.css">
+ <link rel="stylesheet" href="style.css">
   <script defer src="js/app.js"></script>
 </head>
 <body>
@@ -85,5 +85,6 @@
   <dialog id="customerDialog"><form method="dialog" id="customerForm"><div class="dialog-head"><h3>Add Customer</h3><button class="close-btn" value="cancel" aria-label="Close">×</button></div><label>Full name<input id="cName" required maxlength="60"></label><label>Phone number<input id="cPhone" required maxlength="20"></label><label>Email (optional)<input id="cEmail" type="email" maxlength="80"></label><div class="dialog-actions"><button class="secondary-btn" value="cancel">Cancel</button><button class="primary-btn" id="saveCustomer" value="default">Save Customer</button></div></form></dialog>
   <dialog id="receiptDialog"><div id="receiptContent"></div><div class="dialog-actions no-print"><button class="secondary-btn" id="closeReceipt">Close</button><button class="primary-btn" id="printReceipt">Print Receipt</button></div></dialog>
   <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
 </body>
 </html>
